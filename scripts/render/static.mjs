@@ -25,7 +25,7 @@ function banner(cfg, L, T) {
   const steps = Array.from({ length: n + 1 }, (_, i) => i);
   const keyTimes = steps.map((i) => (i / n).toFixed(4)).join(';');
   const widths = steps.map((i) => r1((i * tw) / n)).join(';');
-  const cursorXs = steps.map((i) => r1(tx + (i * tw) / n + 3)).join(';');
+  const cursorXs = steps.map((i) => r1(tx + (i * tw) / n + 5)).join(';');
   const anim = (attr, values) =>
     `<animate attributeName="${attr}" values="${values}" keyTimes="${keyTimes}" calcMode="discrete" begin="0.8s" dur="${(n * 0.055).toFixed(2)}s" fill="freeze"/>`;
 
@@ -59,7 +59,7 @@ function banner(cfg, L, T) {
   // typing line
   s += t(40, ty, '›', { size: 16, mono: true, fill: T.accent, weight: 700 });
   s += t(tx, ty, b.typing, { size: typeSize, mono: true, fill: T.ink2, textLength: tw, attrs: 'clip-path="url(#typing)"' });
-  s += `<rect class="cursor" x="${tx + 3}" y="${ty - 13}" width="8" height="17" fill="${T.accent}">${anim('x', cursorXs)}</rect>`;
+  s += `<rect class="cursor" x="${tx + 5}" y="${ty - 13}" width="8" height="17" fill="${T.accent}">${anim('x', cursorXs)}</rect>`;
   s += t(40, 314, b.tags, { size: 10.5, mono: true, fill: T.muted, ls: 2.4 });
 
   // code window
@@ -210,7 +210,11 @@ function project(p, lang, T) {
   s += frame(W, H, T);
   s += `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" fill="url(#bg)"/>`;
   s += `<rect x="${W * 0.2}" y="0" width="${W * 0.6}" height="2" fill="url(#top)"/>`;
-  s += t(24, 42, x.label, { size: 10.5, mono: true, weight: 600, fill: c, ls: 1.6 });
+  // Private repos get a lock before the label (fixed spot: title widths depend on the visitor's font).
+  if (p.private) {
+    s += `<g fill="none" stroke="${c}" stroke-width="1.5"><rect x="24.5" y="33" width="10" height="8" rx="1.8"/><path d="M27 33V30.6a2.5 2.5 0 0 1 5 0V33"/></g>`;
+  }
+  s += t(p.private ? 42 : 24, 42, x.label, { size: 10.5, mono: true, weight: 600, fill: c, ls: 1.6 });
 
   const sw = monoWidth(x.status, 10) + x.status.length * 0.8 + 32;
   const sx = W - 24 - sw;
@@ -219,10 +223,6 @@ function project(p, lang, T) {
   s += t(sx + 22, 40.4, x.status, { size: 10, mono: true, weight: 600, fill: c, ls: 0.8 });
 
   s += t(24, 86, x.name, { size: 26, weight: 600, fill: T.ink, ls: -0.6 });
-  if (p.private) {
-    const lx = 24 + textWidth(x.name, 26, false, 600) + 8, ly = 67;
-    s += `<g fill="none" stroke="${T.muted}" stroke-width="1.6"><rect x="${r1(lx)}" y="${ly + 6}" width="12" height="9" rx="2"/><path d="M${r1(lx + 3)} ${ly + 6}V${ly + 3.5}a3 3 0 0 1 6 0V${ly + 6}"/></g>`;
-  }
   const d = para(24, 120, x.desc, W - 48, { size: 14.5, fill: T.muted, lineHeight: 22 });
   if (d.lines > 4) throw new Error(`Project "${x.name}" (${lang}): description needs ${d.lines} lines, max 4. Shorten it in profile.config.mjs.`);
   s += d.svg;

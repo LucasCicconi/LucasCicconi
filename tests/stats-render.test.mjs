@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import config from '../profile.config.mjs';
 import { renderStats } from '../scripts/render/stats.mjs';
-import { shapeStats } from '../scripts/stats/fetch.mjs';
+import { shapeStats, mergeStats } from '../scripts/stats/fetch.mjs';
 
 function fixture({ start = '2025-12-14', privateIncluded = true } = {}) {
   const d0 = new Date(`${start}T00:00:00Z`).getTime();
@@ -55,6 +55,23 @@ test('without private repos the labels say public only', () => {
   const svgs = renderStats(fixture({ privateIncluded: false }), config, 'en', 'dark').map((f) => f.svg).join('');
   assert.match(svgs, /public repos only/);
   assert.doesNotMatch(svgs, /includes private/);
+});
+
+test('mergeStats keeps private-repo languages from the cache when the new token only sees public repos', () => {
+  const cached = fixture();
+  const fresh = { ...fixture({ start: '2025-12-15', privateIncluded: false }), repoCount: 5, languages: [{ name: 'Java', size: 9 }] };
+  const merged = mergeStats(fresh, cached);
+  assert.equal(merged.privateIncluded, true);
+  assert.equal(merged.repoCount, 15);
+  assert.deepEqual(merged.languages, cached.languages);
+  assert.equal(merged.days[0].date, '2025-12-15', 'the calendar still comes from the fresh fetch');
+});
+
+test('mergeStats uses the fresh data as is when it includes private repos or there is no cache', () => {
+  const fresh = fixture({ privateIncluded: true });
+  assert.equal(mergeStats(fresh, fixture()), fresh);
+  const publicOnly = fixture({ privateIncluded: false });
+  assert.equal(mergeStats(publicOnly, null), publicOnly);
 });
 
 test('shapeStats turns the GraphQL answer into the cached stats format without repo names', () => {

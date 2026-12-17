@@ -129,12 +129,12 @@ function heatmap(st, cfg, L, T, lang) {
 
 // ---------- 3D isometric ----------
 function iso3d(st, cfg, L, T, lang) {
-  const W = 1000, H = 462, weeks = toWeeks(st.days), colors = ramp(T);
+  const W = 1000, H = 476, weeks = toWeeks(st.days), colors = ramp(T);
   const th = levelThresholds(st.days.map((d) => d.count));
   const cal = calendarStats(st.days);
-  const u = { x: 14, y: 2.6 }, v = { x: -7.5, y: 5.2 };
+  const u = { x: 13, y: 3 }, v = { x: -10, y: 7.5 };
   const nW = weeks.length;
-  const O = { x: Math.round((W - (nW * u.x - 7 * v.x)) / 2 - 7 * v.x), y: 250 };
+  const O = { x: Math.round((W - (nW * u.x - 7 * v.x)) / 2 - 7 * v.x), y: 232 };
   const P = (w, d, h = 0) => ({ x: O.x + w * u.x + d * v.x, y: O.y + w * u.y + d * v.y - h });
   const pts = (arr) => arr.map((p) => `${r1(p.x)},${r1(p.y)}`).join(' ');
   const maxH = 92;

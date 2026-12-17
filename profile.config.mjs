@@ -40,7 +40,7 @@ export default {
       },
       pt: {
         name: 'Bee Favorites', label: 'E-COMMERCE · PROJETO PESSOAL', status: 'NO AR',
-        desc: 'Loja de cosméticos importados que fiz do zero e mantenho em produção. A cliente monta o carrinho e fecha o pedido pelo WhatsApp; um painel cuida do catálogo, dos pedidos e do financeiro.',
+        desc: 'Loja de cosméticos importados que fiz do zero e mantenho em produção. A cliente fecha o pedido pelo WhatsApp; o painel cuida de catálogo, pedidos e financeiro.',
       },
     },
     {

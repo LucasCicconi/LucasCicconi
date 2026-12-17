@@ -52,6 +52,14 @@ export function shapeStats(login, user, yearTotals) {
   };
 }
 
+// A token that only sees public repos (the Action's default GITHUB_TOKEN) must not
+// overwrite languages and repo count that were measured with private repos included.
+// The calendar is the same for any token, so it always comes from the fresh fetch.
+export function mergeStats(fresh, cached) {
+  if (fresh.privateIncluded || !cached?.privateIncluded) return fresh;
+  return { ...fresh, repoCount: cached.repoCount, languages: cached.languages, privateIncluded: true };
+}
+
 export async function fetchStats(login, token) {
   const main = await gql(MAIN, { login }, token);
   if (!main.user) throw new Error(`GitHub user "${login}" not found`);

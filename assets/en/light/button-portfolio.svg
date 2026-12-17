@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="40" viewBox="0 0 139 40" role="img" aria-label="PORTFOLIO">
+<title>PORTFOLIO</title>
+<style>
+.s{font-family:Geist, "Geist Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif}
+.m{font-family:"Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.cursor{animation:blink 1.1s infinite}
+@keyframes pulse{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.4)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+</style>
+<rect x="0.5" y="0.5" width="138" height="39" rx="9" fill="#3150d8" stroke="#3150d8"/><g fill="none" stroke="#ffffff" stroke-width="1.4"><circle cx="24" cy="20" r="7"/><ellipse cx="24" cy="20" rx="3.2" ry="7"/><path d="M17 20H31"/></g><text x="42" y="24.6" class="m" font-size="12.5" font-weight="600" fill="#ffffff" letter-spacing="1.2">PORTFOLIO</text>
+</svg>

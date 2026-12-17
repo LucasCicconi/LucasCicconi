@@ -1,0 +1,51 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "23 5 * * *" # every day, 02:23 in Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - profile.config.mjs
+      - scripts/**
+      - .github/workflows/profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: node --test
+
+      # GH_STATS_TOKEN: fine-grained token, read-only "Metadata" on all repositories,
+      # so the languages include private repos. Without it, only public repos count.
+      - name: Build SVGs and READMEs
+        run: node scripts/build.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets data README.md README.pt-BR.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "chore: update profile stats"
+            git push
+          fi
