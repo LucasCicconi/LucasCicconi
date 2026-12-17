@@ -29,6 +29,9 @@ export function textWidth(s, size, mono = false, weight = 400) {
   return em * size * (weight >= 600 ? 1.06 : 1);
 }
 
+// Exact advance used with textLength, so a cursor drawn after the text lands right after it.
+export const monoWidth = (s, size) => String(s ?? '').length * size * 0.6;
+
 export function wrapText(s, maxWidth, size, mono = false, weight = 400) {
   const words = String(s ?? '').split(/\s+/).filter(Boolean);
   const lines = [];
@@ -54,7 +57,8 @@ export function t(x, y, str, o = {}) {
   if (o.anchor) a.push(`text-anchor="${o.anchor}"`);
   if (o.ls) a.push(`letter-spacing="${o.ls}"`);
   if (o.opacity != null) a.push(`opacity="${o.opacity}"`);
-  if (o.textLength) a.push(`textLength="${r1(o.textLength)}" lengthAdjust="spacingAndGlyphs"`);
+  if (o.textLength) a.push(`textLength="${r1(o.textLength)}" lengthAdjust="spacing"`);
+  if (o.attrs) a.push(o.attrs);
   const inner = o.raw ? str : escapeXml(str);
   return `<text ${a.join(' ')}>${inner}</text>`;
 }

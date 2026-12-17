@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { escapeXml, textWidth, wrapText, svgDoc, t, chip } from '../scripts/lib/svg.mjs';
+import { escapeXml, textWidth, wrapText, svgDoc, t, chip, monoWidth } from '../scripts/lib/svg.mjs';
 import { THEMES } from '../scripts/lib/theme.mjs';
 
 test('escapeXml escapes the five XML specials', () => {
@@ -50,7 +50,11 @@ test('t renders escaped text with the font class, size and fill', () => {
 });
 
 test('t can force an exact text length for alignment', () => {
-  assert.match(t(0, 0, 'abc', { textLength: 42 }), /textLength="42" lengthAdjust="spacingAndGlyphs"/);
+  assert.match(t(0, 0, 'abc', { textLength: 42 }), /textLength="42" lengthAdjust="spacing"/);
+});
+
+test('monoWidth uses a fixed 0.6em advance per character', () => {
+  assert.equal(monoWidth('abcde', 10), 30);
 });
 
 test('chip returns its width and draws a pill wider than its label', () => {
